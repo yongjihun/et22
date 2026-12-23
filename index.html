@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>에겐 vs 테토 판독기</title>
+<meta property="og:title" content="에겐 vs 테토 판독기">
+<meta property="og:description" content="착한 척, 센 척 금지. 8문제면 네 호르몬 감성 다 털림 🔍">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffe9f3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#2b2140;--sub:#7b7092;--pink:#ff5fa2;--violet:#8b6cff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:linear-gradient(170deg,#ffe9f3,#eee8ff 55%,#e3f6ff);min-height:100vh;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:460px;margin:0 auto;padding:24px 18px calc(36px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:in .35s ease both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card{background:#fff;border-radius:28px;padding:24px 20px;box-shadow:0 10px 30px rgba(110,80,180,.13);margin-bottom:14px}
+.center{text-align:center}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;transition:transform .25s cubic-bezier(.34,1.8,.64,1),background-color .15s}
+button:active{transform:scale(.94)}
+button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.btn{display:block;width:100%;padding:18px;border-radius:999px;font-size:17px;font-weight:800;background:#fff;box-shadow:0 6px 18px rgba(110,80,180,.16);margin-top:10px}
+.primary{background:linear-gradient(100deg,var(--pink),var(--violet));color:#fff}
+.badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.badge{background:#fff0f7;color:#d6337a;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.hero{font-size:76px;line-height:1.2;margin:22px 0 8px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+h1{font-size:32px;font-weight:900;letter-spacing:-.03em}
+.lead{color:var(--sub);margin:12px 0 22px;line-height:1.6}
+.top{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;margin-bottom:18px}
+#back{background:#fff;border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700}
+.track{flex:1;height:12px;background:#fff;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .4s}
+#qbox{transition:opacity .18s,transform .18s}
+#qbox.out{opacity:0;transform:translateX(-24px)}
+.qnum{color:var(--pink);font-weight:900;font-size:18px}
+#qtext{font-size:23px;line-height:1.45;margin-top:10px;min-height:2.9em}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border-radius:22px;padding:20px 16px;margin-top:12px;font-size:16px;font-weight:700;line-height:1.5;box-shadow:0 6px 18px rgba(110,80,180,.13)}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#efe9ff;color:var(--violet)}
+.opt.picked{background:#ffe3f0}
+.spin{font-size:64px;animation:spin 1s linear infinite;display:inline-block;margin-bottom:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading{padding-top:30vh;text-align:center;font-size:20px;font-weight:800}
+.emoji{font-size:88px;line-height:1.25}
+.name{font-size:30px;font-weight:900;margin:4px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+h2{font-size:17px;margin-bottom:14px}
+.stat{margin-top:12px;font-size:14px;font-weight:700}
+.stat div:first-child{display:flex;justify-content:space-between;margin-bottom:6px}
+.bar{height:13px;background:#f1edfa;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.desc{line-height:1.75;font-size:15px}
+.matches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.match{border-radius:22px;padding:16px 13px;text-align:center;font-size:13px;line-height:1.55}
+.match.good{background:#e2f8ee}.match.bad{background:#ffe7e4}
+.match strong{display:block;font-size:15px;margin:8px 0 6px}
+.match .me{font-size:34px;display:block;margin-top:6px}
+#modal{position:fixed;inset:0;background:rgba(20,12,35,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:10;color:#fff;text-align:center}
+#modal.on{display:flex}
+#modal img{max-width:min(100%,380px);max-height:68vh;border-radius:18px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#modal p{margin:14px 0 4px;font-weight:700;line-height:1.5}
+#modal .btn{max-width:380px;color:var(--ink)}
+#modal a.btn{text-decoration:none;color:#fff}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-size:14px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section id="start" class="screen on center">
+    <div class="card">
+      <div class="badges"><span class="badge">8문항</span><span class="badge">결과 6유형</span><span class="badge">친구랑 비교 필수</span></div>
+      <div class="hero" aria-hidden="true">🔥🍭</div>
+      <h1 id="title"></h1>
+      <p class="lead" id="subtitle"></p>
+      <button class="btn primary" id="startBtn">테스트 시작하기 👉</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="top">
+      <button id="back">← 뒤로</button>
+      <div class="track"><i id="progress"></i></div>
+      <span id="count"></span>
+    </div>
+    <div id="qbox">
+      <div class="card center"><div class="qnum" id="qnum"></div><h2 id="qtext"></h2></div>
+      <button class="opt" data-k="A"><b>A</b><span></span></button>
+      <button class="opt" data-k="B"><b>B</b><span></span></button>
+    </div>
+  </section>
+
+  <section id="loading" class="screen" role="status"><span class="spin">🔍</span><p>유형 분석 중...</p></section>
+
+  <section id="result" class="screen">
+    <div class="card center">
+      <p class="badge" style="display:inline-block">너의 유형은</p>
+      <div class="emoji" id="rEmoji"></div>
+      <h1 class="name" id="rName"></h1>
+      <p class="lead" id="rSub" style="margin:0"></p>
+      <div class="tags" id="rTags"></div>
+    </div>
+    <div class="card"><h2>능력치</h2><div id="rStats"></div></div>
+    <div class="card"><h2>팩폭 리포트</h2><p class="desc" id="rDesc"></p></div>
+    <div class="matches" id="rMatch"></div>
+    <button class="btn primary" id="save">📸 인스타 스토리 카드 저장</button>
+    <button class="btn" id="copy">🔗 테스트 링크 복사</button>
+    <button class="btn" id="retry">🔄 다시 하기</button>
+  </section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="스토리 카드 미리보기">
+  <img id="preview" alt="내 결과 스토리 카드">
+  <p>저장이 안 됐다면 이미지를 꾹 눌러서 저장해 줘</p>
+  <a class="btn primary" id="download">PNG 다운로드</a>
+  <button class="btn" id="close">닫기</button>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const DATA = {
+  "title": "에겐 vs 테토 판독기",
+  "subtitle": "착한 척, 센 척 금지. 8문제면 네 호르몬 감성 다 털림 🔍",
+  "tieBreak": "동점이면 1번 문항부터 차례로, 그 문항 선택지의 scores에 포함된 동점 유형만 남긴다. 1개가 남으면 확정.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "급식 줄 서는데 누가 당당하게 새치기함. 너는?",
+      "options": {
+        "A": { "text": "\"야 뒤로 가. 줄 안 보임?\" 바로 입 털기", "scores": ["teto", "crispy", "switch"] },
+        "B": { "text": "친구한테 \"쟤 뭐임..\" 속닥대고 눈빛 레이저만 쏨", "scores": ["egen", "peach", "fox"] }
+      }
+    },
+    {
+      "id": 2,
+      "question": "친구가 앞머리 망하고 \"나 어때?\" 물어봄",
+      "options": {
+        "A": { "text": "\"헐 귀여운데? 하루면 적응됨!\" 심폐소생", "scores": ["egen", "peach", "switch"] },
+        "B": { "text": "\"너 가위랑 싸웠냐?\" 일단 3분 웃음", "scores": ["teto", "crispy", "fox"] }
+      }
+    },
+    {
+      "id": 3,
+      "question": "조별과제 단톡방이 읽씹 파티일 때",
+      "options": {
+        "A": { "text": "\"얘들아 혹시 시간 괜찮아..? 🥺\" 이모티콘까지 장착", "scores": ["egen", "peach", "fox"] },
+        "B": { "text": "\"너 자료, 너 PPT. 오늘 밤까지.\" 독재 시작", "scores": ["teto", "crispy", "switch"] }
+      }
+    },
+    {
+      "id": 4,
+      "question": "체육대회 계주 한 명 빵꾸남. 다들 눈 피하는 중",
+      "options": {
+        "A": { "text": "\"줘봐 내가 뜀\" 신발끈부터 묶음", "scores": ["teto", "crispy", "fox"] },
+        "B": { "text": "\"내가 응원은 국대급으로 할게!\" 물병 들고 대기", "scores": ["egen", "peach", "switch"] }
+      }
+    },
+    {
+      "id": 5,
+      "question": "시험 개망함. 집 가는 길의 너는?",
+      "options": {
+        "A": { "text": "\"끝난 걸 어쩔\" 떡볶이 각 잡음", "scores": ["teto", "peach", "switch"] },
+        "B": { "text": "이어폰 꽂고 창밖 보면서 뮤비 주인공 됨", "scores": ["egen", "crispy", "fox"] }
+      }
+    },
+    {
+      "id": 6,
+      "question": "친한 친구 답장이 갑자기 \"ㅇㅇ\"",
+      "options": {
+        "A": { "text": "\"나 뭐 잘못했나?\" 3일 치 대화 정주행", "scores": ["egen", "crispy", "switch"] },
+        "B": { "text": "\"바쁜가 보지\" 하고 릴스 보러 감", "scores": ["teto", "peach", "fox"] }
+      }
+    },
+    {
+      "id": 7,
+      "question": "강아지 감동 영상이 알고리즘에 뜸",
+      "options": {
+        "A": { "text": "이미 오열. 댓글 읽다가 2차 오열", "scores": ["egen", "crispy", "fox"] },
+        "B": { "text": "\"오 귀엽네\" 하고 0.5초 컷 넘김", "scores": ["teto", "peach", "switch"] }
+      }
+    },
+    {
+      "id": 8,
+      "question": "좋아하는 애가 생겼다. 너의 작전은?",
+      "options": {
+        "A": { "text": "\"주말에 뭐 함?\" 돌직구 던짐", "scores": ["teto", "peach", "fox"] },
+        "B": { "text": "스토리 올려놓고 걔가 봤는지 47번 확인", "scores": ["egen", "crispy", "switch"] }
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "teto",
+      "emoji": "🔥",
+      "name": "직진 테토 장군",
+      "subtitle": "생각은 나중에, 행동은 이미 끝남",
+      "hashtags": ["#순도100테토", "#돌직구장인", "#일단내가함"],
+      "description": "답답한 꼴을 3초도 못 보는 인간 사이다. 친구들은 곤란하면 일단 너부터 찾는데, 정작 네 위로는 \"그래서 해결책이 뭔데?\"라서 가끔 상처 줌. 쿨한 척 다 해놓고 서운한 거 생기면 티 안 내려다 표정에 다 뜸. 가끔은 해결 말고 \"헐 진짜?\"부터 해주자.",
+      "stats": { "추진력": 98, "눈치력": 35, "리액션": 30 },
+      "bestMatch": { "name": "말랑 솜사탕", "reason": "네가 사고 치면 솜사탕이 수습하고, 솜사탕이 울면 네가 해결함" },
+      "worstMatch": { "name": "직진 금지 여우", "reason": "너는 \"그래서 결론이 뭔데\", 여우는 \"그걸 꼭 말해야 알아?\"" }
+    },
+    {
+      "id": "egen",
+      "emoji": "🍭",
+      "name": "말랑 솜사탕",
+      "subtitle": "남 걱정하다 내 배터리 방전됨",
+      "hashtags": ["#순도100에겐", "#과몰입장인", "#눈물버튼"],
+      "description": "공감 능력이 와이파이급이라 옆 사람 기분까지 자동 연결됨. 친구 고민 듣다가 네가 더 울어서 오히려 위로받은 적 있을걸? 거절을 못 해서 \"웅 괜찮아!\" 해놓고 침대에서 혼자 곱씹는 타입. 너의 다정함은 사기템인데 너한테도 좀 써라.",
+      "stats": { "공감력": 99, "멘탈방어력": 22, "리액션": 95 },
+      "bestMatch": { "name": "직진 테토 장군", "reason": "말 못 하고 끙끙대면 장군이 대신 말해줌" },
+      "worstMatch": { "name": "온냉 스위치", "reason": "어제는 절친, 오늘은 \"ㅇㅇ\"이라 솜사탕 녹아내림" }
+    },
+    {
+      "id": "crispy",
+      "emoji": "🍗",
+      "name": "겉바속촉 테토",
+      "subtitle": "센 척은 풀옵션, 속은 순두부",
+      "hashtags": ["#겉테토속에겐", "#센척1등", "#밤에혼자생각"],
+      "description": "밖에서는 \"어쩌라고\" 장인인데 집에 가면 \"아까 말 너무 셌나?\" 무한 재생함. 친구 놀리는 건 1등이면서 그 친구가 진짜 삐지면 제일 먼저 간식 사 들고 감. 안 우는 척하지만 감동 영상 앞에서는 얄짤없음. 이미 다들 너 말랑한 거 아니까 포기해.",
+      "stats": { "센척력": 96, "속여림": 91, "의리": 93 },
+      "bestMatch": { "name": "외유내강 복숭아", "reason": "네 허세를 다 알면서 조용히 웃고 넘어가 줌" },
+      "worstMatch": { "name": "직진 금지 여우", "reason": "숨겨둔 속마음을 여우가 다 읽어서 도망가고 싶음" }
+    },
+    {
+      "id": "peach",
+      "emoji": "🍑",
+      "name": "외유내강 복숭아",
+      "subtitle": "말랑해 보여서 깨물면 이 나감",
+      "hashtags": ["#겉에겐속테토", "#반전매력", "#조용한강자"],
+      "description": "첫인상은 순둥순둥 리액션 요정인데 속에는 딱딱한 씨앗이 박혀 있음. 웬만하면 맞춰주지만 선 넘는 순간 웃으면서 손절 버튼 누름. 남들 멘붕일 때 혼자 \"그래서 뭐 먹을까?\" 하는 강철 멘탈. 만만하게 본 애들만 나중에 당황함.",
+      "stats": { "멘탈": 94, "다정함": 80, "손절속도": 88 },
+      "bestMatch": { "name": "겉바속촉 테토", "reason": "흔들리는 속마음을 복숭아가 단단하게 잡아줌" },
+      "worstMatch": { "name": "온냉 스위치", "reason": "맞춰주다 지친 복숭아가 어느 날 조용히 로그아웃함" }
+    },
+    {
+      "id": "switch",
+      "emoji": "🎚️",
+      "name": "온냉 스위치",
+      "subtitle": "5분 전의 너랑 지금의 너, 초면임",
+      "hashtags": ["#에겐테토환승", "#기분파", "#나도날몰라"],
+      "description": "아침엔 반 분위기 휘어잡더니 점심엔 창밖 보며 센치해지는 인간 환절기. 친구들은 오늘 네가 어느 버전인지 확인하고 말 걸어야 함. 근데 그 예측 불가 매력 때문에 같이 있으면 안 질림. 변덕 아니고 옵션이 많은 거라고 우기는 중.",
+      "stats": { "변신력": 97, "일관성": 12, "드립력": 86 },
+      "bestMatch": { "name": "직진 금지 여우", "reason": "네 기분 버전을 눈빛만 보고 맞춰줌" },
+      "worstMatch": { "name": "말랑 솜사탕", "reason": "너는 그냥 조용한 건데 솜사탕은 싸운 줄 앎" }
+    },
+    {
+      "id": "fox",
+      "emoji": "🦊",
+      "name": "직진 금지 여우",
+      "subtitle": "이미 다 파악했는데 모른 척하는 중",
+      "hashtags": ["#눈치만렙", "#전략형에겐테토", "#다계획이있음"],
+      "description": "분위기 스캔 0.1초 컷, 누가 누구 좋아하는지 제일 먼저 앎. 감성적인 척하면서 계산은 끝났고, 쿨한 척하면서 반응은 다 체크함. 적당히 빠지고 적당히 치고 나가는 타이밍이 예술. 근데 생각이 너무 많아서 가끔 자기 꾀에 자기가 걸림.",
+      "stats": { "눈치력": 99, "솔직함": 38, "생존력": 95 },
+      "bestMatch": { "name": "온냉 스위치", "reason": "예측 불가 스위치는 여우도 안 질리는 유일한 콘텐츠" },
+      "worstMatch": { "name": "직진 테토 장군", "reason": "몇 주 짠 작전을 장군이 한마디로 다 까발림" }
+    }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const Q = DATA.questions;
+let step = 0, answers = [], locked = false, result = null, timer;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  const q = Q[step];
+  $('count').textContent = (step + 1) + '/' + Q.length;
+  $('progress').style.width = (step + 1) / Q.length * 100 + '%';
+  $('qnum').textContent = 'Q' + q.id;
+  $('qtext').textContent = q.question;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.querySelector('span').textContent = q.options[b.dataset.k].text;
+    b.classList.toggle('picked', answers[step] === b.dataset.k);
+    b.blur();
+  });
+}
+
+// 최다 득점, 동점이면 1번 문항부터 선택한 scores에 든 유형만 남김 (DATA.tieBreak)
+function judge(ans){
+  const score = {};
+  DATA.results.forEach(r => score[r.id] = 0);
+  ans.forEach((k, i) => Q[i].options[k].scores.forEach(id => score[id]++));
+  const max = Math.max(...Object.values(score));
+  let tied = DATA.results.map(r => r.id).filter(id => score[id] === max);
+  for (let i = 0; i < ans.length && tied.length > 1; i++){
+    const left = tied.filter(id => Q[i].options[ans[i]].scores.includes(id));
+    if (left.length) tied = left;
+  }
+  return DATA.results.find(r => r.id === tied[0]);
+}
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+const byName = name => DATA.results.find(r => r.name === name);
+
+function renderResult(){
+  const r = result;
+  $('rEmoji').textContent = r.emoji;
+  $('rName').textContent = r.name;
+  $('rSub').textContent = r.subtitle;
+  $('rDesc').textContent = r.description;
+  $('rTags').replaceChildren(...r.hashtags.map(t => el('span', 'badge', t)));
+  $('rStats').replaceChildren(...Object.entries(r.stats).map(([k, v]) => {
+    const box = el('div', 'stat'), head = el('div'), bar = el('div', 'bar'), fill = el('i');
+    head.append(el('span', '', k), el('span', '', v));
+    fill.dataset.v = v;
+    bar.append(fill);
+    box.append(head, bar);
+    return box;
+  }));
+  $('rMatch').replaceChildren(...[['good', '찰떡 궁합', r.bestMatch], ['bad', '상극 유형', r.worstMatch]].map(([cls, label, m]) => {
+    const box = el('div', 'match ' + cls);
+    box.append(el('b', '', label), el('span', 'me', byName(m.name).emoji), el('strong', '', m.name), el('p', '', m.reason));
+    return box;
+  }));
+  show('result');
+  setTimeout(() => document.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.v + '%'), 100);
+}
+
+function restart(){
+  clearTimeout(timer);
+  step = 0; answers = []; result = null; locked = false;
+  $('qbox').classList.remove('out');
+  show('start');
+}
+
+$('title').textContent = DATA.title;
+$('subtitle').textContent = DATA.subtitle;
+$('startBtn').onclick = () => { restart(); renderQ(); show('quiz'); };
+$('retry').onclick = restart;
+$('back').onclick = () => {
+  if (locked) return;
+  if (step === 0) return restart();
+  step--; renderQ();
+};
+document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+  if (locked) return;
+  locked = true;
+  answers[step] = b.dataset.k;
+  b.classList.add('picked');
+  setTimeout(() => {
+    if (step === Q.length - 1){
+      result = judge(answers);
+      show('loading');
+      timer = setTimeout(() => { locked = false; renderResult(); }, 1200);
+      return;
+    }
+    $('qbox').classList.add('out');
+    setTimeout(() => {
+      step++; renderQ();
+      $('qbox').classList.remove('out');
+      locked = false;
+    }, 180);
+  }, 130);
+});
+
+/* ---------- 스토리 카드 (1080x1920) ---------- */
+const FONT = 'Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+
+function drawCard(r){
+  const c = document.createElement('canvas');
+  c.width = 1080; c.height = 1920;
+  const x = c.getContext('2d');
+  const font = (size, weight) => x.font = `${weight} ${size}px ${FONT}`;
+  const box = (l, t, w, h, rad, fill) => {
+    x.beginPath();
+    x.moveTo(l + rad, t);
+    x.arcTo(l + w, t, l + w, t + h, rad);
+    x.arcTo(l + w, t + h, l, t + h, rad);
+    x.arcTo(l, t + h, l, t, rad);
+    x.arcTo(l, t, l + w, t, rad);
+    x.closePath();
+    x.fillStyle = fill; x.fill();
+  };
+  // 한 줄 텍스트: 폭을 넘으면 글자 크기를 줄임
+  const line = (text, cx, y, size, weight, color, maxW) => {
+    font(size, weight);
+    while (x.measureText(text).width > maxW && size > 18) font(--size, weight);
+    x.fillStyle = color; x.fillText(text, cx, y);
+  };
+  const wrap = (text, maxW) => {
+    const lines = [''];
+    text.split(' ').forEach(word => {
+      const cur = lines[lines.length - 1];
+      const next = cur ? cur + ' ' + word : word;
+      if (cur && x.measureText(next).width > maxW) lines.push(word);
+      else lines[lines.length - 1] = next;
+    });
+    return lines;
+  };
+  const grad = (x0, x1) => {
+    const g = x.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, '#ff5fa2'); g.addColorStop(1, '#8b6cff');
+    return g;
+  };
+
+  const bg = x.createLinearGradient(0, 0, 600, 1920);
+  bg.addColorStop(0, '#ffd9ec'); bg.addColorStop(.55, '#e8dfff'); bg.addColorStop(1, '#d9f2ff');
+  x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
+  x.translate(54, 150); x.scale(.9, .9); // 스토리 상하단 UI에 가리지 않게 안쪽으로
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+
+  line(DATA.title, 540, 110, 58, 900, '#2b2140', 960);
+  box(60, 180, 960, 1600, 56, '#fff');
+
+  line(r.emoji, 540, 340, 210, 400, '#2b2140', 600);
+  line(r.name, 540, 525, 84, 900, '#2b2140', 880);
+  line(r.subtitle, 540, 610, 40, 600, '#7b7092', 880);
+
+  Object.entries(r.stats).forEach(([k, v], i) => {
+    const y = 700 + i * 100;
+    x.textAlign = 'left'; line(k, 130, y, 36, 800, '#2b2140', 500);
+    x.textAlign = 'right'; line(String(v), 950, y, 36, 800, '#8b6cff', 200);
+    box(130, y + 30, 820, 26, 13, '#f1edfa');
+    const w = Math.max(26, 820 * v / 100);
+    box(130, y + 30, w, 26, 13, grad(130, 950));
+  });
+  x.textAlign = 'center';
+
+  [['찰떡 궁합', r.bestMatch, '#e2f8ee', 110], ['상극 유형', r.worstMatch, '#ffe7e4', 552]].forEach(([label, m, color, l]) => {
+    const cx = l + 209;
+    box(l, 1030, 418, 450, 36, color);
+    line(label, cx, 1085, 34, 800, '#2b2140', 370);
+    line(byName(m.name).emoji, cx, 1175, 84, 400, '#2b2140', 200);
+    line(m.name, cx, 1265, 40, 900, '#2b2140', 370);
+    font(29, 500);
+    wrap(m.reason, 360).forEach((t, i) => line(t, cx, 1330 + i * 44, 29, 500, '#554a6b', 370));
+  });
+
+  line(r.hashtags.slice(0, 2).join('  '), 540, 1575, 40, 800, '#d6337a', 880);
+  line(r.hashtags.slice(2).join('  '), 540, 1640, 40, 800, '#d6337a', 880);
+  line('너는 뭐 나옴? 친구도 시켜보기', 540, 1718, 32, 700, '#8b6cff', 880);
+  line('재미로 보는 테스트야. 과몰입은 적당히!', 540, 1845, 30, 600, '#7b7092', 960);
+  return c;
+}
+
+// 웹폰트가 늦거나 막혀도 2.5초 뒤에는 기본 글꼴로 그림
+function loadFonts(r){
+  if (!document.fonts) return Promise.resolve();
+  const text = JSON.stringify(r) + DATA.title + '너는뭐나옴친구도시켜보기재미로보는테스트야과몰입은적당히찰떡궁합상극유형';
+  const loads = [500, 600, 700, 800, 900].map(w => document.fonts.load(`${w} 40px Pretendard`, text));
+  return Promise.race([Promise.all(loads), new Promise(ok => setTimeout(ok, 2500))]).catch(() => {});
+}
+
+$('save').onclick = async () => {
+  const btn = $('save'), r = result;
+  btn.disabled = true;
+  try {
+    await loadFonts(r);
+    const url = drawCard(r).toDataURL('image/png');
+    const a = $('download');
+    a.href = url;
+    a.download = 'egen-teto-' + r.id + '.png';
+    $('preview').src = url;
+    $('modal').classList.add('on');
+    a.click(); // 즉시 다운로드. 막히는 환경은 모달의 이미지를 꾹 눌러 저장
+  } catch (e) {
+    toast('카드를 못 만들었어. 다시 눌러줘');
+  }
+  btn.disabled = false;
+};
+$('close').onclick = () => $('modal').classList.remove('on');
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => t.classList.remove('on'), 1800);
+}
+
+$('copy').onclick = async () => {
+  const url = location.href.split(/[?#]/)[0];
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch (e) {
+    const t = el('textarea');
+    t.value = url; document.body.append(t); t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    if (!ok) return prompt('아래 링크를 복사해 줘', url);
+  }
+  toast('링크 복사 완료! 친구한테 보내기');
+};
+</script>
+</body>
+</html>
